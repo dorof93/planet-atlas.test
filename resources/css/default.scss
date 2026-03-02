@@ -1,0 +1,148 @@
+@import "colors";
+$planets: (
+    "mercury": $mercury,
+    "venus": $venus,
+    "earth": $earth,
+    "moon": $moon,
+    "mars": $mars,
+    "ceres": $ceres,
+    "jupiter": $jupiter,
+    "io": $io,
+    "europe": $europe,
+    "ganymede": $ganymede,
+    "callisto": $callisto,
+    "saturn": $saturn,
+    "enceladus": $enceladus,
+    "tethys": $tethys,
+    "diona": $diona,
+    "rhea": $rhea,
+    "titanium": $titanium,
+    "iapetus": $iapetus,
+    "uranus": $uranus,
+    "titania": $titania,
+    "oberon": $oberon,
+    "umbriel": $umbriel,
+    "ariel": $ariel,
+    "neptune": $neptune,
+    "triton": $triton,
+    "pluto": $pluto,
+    "charon": $charon,
+    "planet9": $planet9,
+    "haumea": $haumea,
+    "makemake": $makemake,
+    "eris": $eris
+);
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-size: 16px;
+
+    @media print {
+        line-height: 1.1;
+    }
+}
+.icon {
+    display: inline-block;
+    width: 24px;
+    text-align: center;
+}
+a {
+    color: #000;
+}
+.breadcrumbs {
+    text-align: right;
+    @media print {
+        display: none;
+    }
+}
+.index {
+    list-style: none;
+}
+
+.planet,
+.satellite {
+    .title-page {
+        background: #000;
+        color: #fff;
+        padding: 10px 20px;
+        margin: 1px 0;
+        line-height: 1;
+        display: flex;
+        justify-content: space-between;
+        @each $name, $color in $planets {
+            &_#{$name} {
+                background: $color;
+            }
+        }
+    }
+    &__content {
+    }
+    .gallery {
+        background: #000;
+        color: #fff;
+        width: 400px;
+        min-width: 400px;
+        text-align: center;
+        line-height: 1;
+        float: left;
+        margin-right: 20px;
+        margin-bottom: 15px;
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+        }
+        &__img {
+            &-capture {
+                color: #fff;
+                font-size: 14px;
+                padding: 0px 15px;
+            }
+        }
+        &__map {
+            font-size: 18px;
+            font-weight: bold;
+            a {
+                color: #fff;
+            }
+            @media print {
+                display: none;
+            }
+        } 
+    }
+    &__data {
+        padding-top: 15px;
+        flex-grow: 1;
+        .data-item {  
+            margin-bottom: 8px;
+            border-bottom: 1px solid;
+            padding-bottom: 8px;
+            display: flex;
+            &-group {
+                flex-direction: column;
+                > .data-item__title {
+                    margin-bottom: 12px;
+                }
+            }
+            &-sub {
+                margin-bottom: 0;
+                border-bottom: 0;
+                padding-bottom: 0;
+            }
+            &__title {
+                display: block;
+                font-weight: bold;
+                flex-basis: 50%;
+                &-sub {
+                    font-size: 14px;
+                }
+            }
+            &__value {
+                flex-basis: 50%;
+            }
+        }
+    }
+}
